@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Quản trị hệ thống | JobHub</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container admin-page" id="admin-app" data-required-role="admin">
+    <header class="admin-page__heading">
+      <div>
+        <p class="section-kicker">Tổng quan hệ thống</p>
+        <h1>Quản trị JobHub</h1>
+        <p class="text-muted">Kiểm duyệt tin tuyển dụng và quản lý tài khoản.</p>
+      </div>
+    </header>
+
+    <section class="admin-stats" aria-label="Thống kê hệ thống">
+      <article class="admin-stat"><span>Tin tuyển dụng</span><strong id="admin-job-count">0</strong><small>Tất cả trạng thái</small></article>
+      <article class="admin-stat"><span>Ứng viên</span><strong id="admin-candidate-count">0</strong><small>Tài khoản ứng viên</small></article>
+      <article class="admin-stat"><span>Công ty</span><strong id="admin-company-count">0</strong><small>Nhà tuyển dụng trên hệ thống</small></article>
+      <article class="admin-stat"><span>Người dùng</span><strong id="admin-user-count">0</strong><small>Tất cả vai trò</small></article>
+    </section>
+
+    <section class="admin-section" aria-labelledby="admin-chart-heading">
+      <div class="admin-section__heading">
+        <div><p class="section-kicker">Tình hình kiểm duyệt</p><h2 id="admin-chart-heading">Tin theo trạng thái</h2></div>
+      </div>
+      <div class="admin-chart" id="admin-job-chart" role="img" aria-label="Biểu đồ số tin theo trạng thái"></div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="admin-review-heading">
+      <div class="admin-section__heading">
+        <div><p class="section-kicker">Kiểm soát nội dung</p><h2 id="admin-review-heading">Duyệt tin tuyển dụng</h2></div>
+        <p class="admin-section__count" id="admin-pending-count"></p>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th scope="col">Tin tuyển dụng</th><th scope="col">Công ty</th><th scope="col">Ngày đăng</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody id="admin-job-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="admin-users-heading">
+      <div class="admin-section__heading">
+        <div><p class="section-kicker">Tài khoản và quyền truy cập</p><h2 id="admin-users-heading">Quản lý người dùng</h2></div>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table admin-users-table">
+          <thead><tr><th scope="col">Người dùng</th><th scope="col">Email</th><th scope="col">Vai trò</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th></tr></thead>
+          <tbody id="admin-user-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
