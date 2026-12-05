@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Tìm việc làm | JobHub</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container jobs-page" id="jobs-app">
+    <header class="page-heading">
+      <p class="section-kicker">Cơ hội dành cho bạn</p>
+      <h1>Tìm việc làm phù hợp</h1>
+      <p class="text-muted">Lọc và khám phá các vị trí đang tuyển dụng.</p>
+    </header>
+    <div class="jobs-layout">
+      <aside class="jobs-filter-panel" aria-labelledby="filter-heading">
+        <h2 id="filter-heading">Bộ lọc tìm kiếm</h2>
+        <form class="form jobs-filter-form" id="jobs-filter-form">
+          <div class="form-group">
+            <label class="form-label" for="filter-keyword">Từ khóa</label>
+            <input class="form-control" id="filter-keyword" name="keyword" type="search" placeholder="Chức danh, công ty...">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-category">Ngành nghề</label>
+            <select class="form-control" id="filter-category" name="category"><option value="">Tất cả ngành nghề</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-location">Địa điểm</label>
+            <select class="form-control" id="filter-location" name="location"><option value="">Tất cả địa điểm</option></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-salary">Mức lương</label>
+            <select class="form-control" id="filter-salary" name="salary">
+              <option value="">Mọi mức lương</option>
+              <option value="under10">Dưới 10 triệu</option>
+              <option value="10-20">10 - 20 triệu</option>
+              <option value="20-30">20 - 30 triệu</option>
+              <option value="30-plus">Từ 30 triệu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-type">Hình thức làm việc</label>
+            <select class="form-control" id="filter-type" name="type"><option value="">Tất cả hình thức</option></select>
+          </div>
+          <div class="jobs-filter-actions">
+            <button class="button button--primary button--full" type="submit">Áp dụng bộ lọc</button>
+            <button class="button button--outline button--full" id="clear-job-filters" type="button">Xóa bộ lọc</button>
+          </div>
+        </form>
+      </aside>
+      <section class="jobs-results" aria-labelledby="jobs-results-heading">
+        <div class="jobs-results__toolbar">
+          <div>
+            <h2 id="jobs-results-heading">Danh sách việc làm</h2>
+            <p class="text-muted" id="jobs-results-count" aria-live="polite"></p>
+          </div>
+          <label class="jobs-sort">
+            <span>Sắp xếp</span>
+            <select class="form-control" id="jobs-sort" name="sort">
+              <option value="newest">Mới nhất</option>
+              <option value="salary-desc">Lương cao đến thấp</option>
+              <option value="salary-asc">Lương thấp đến cao</option>
+            </select>
+          </label>
+        </div>
+        <div class="job-list jobs-results__list" id="jobs-results-list"></div>
+        <nav class="pagination" id="jobs-pagination" aria-label="Phân trang danh sách việc làm"></nav>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
