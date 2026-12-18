@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Nhà tuyển dụng | JobHub</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container employer-page" id="employer-app" data-required-role="employer">
+    <header class="employer-page__heading">
+      <div>
+        <p class="section-kicker">Không gian doanh nghiệp</p>
+        <h1>Kênh nhà tuyển dụng</h1>
+        <p class="text-muted" id="employer-company-name"></p>
+      </div>
+      <a class="button button--primary" href="#job-form-section">Đăng tin tuyển dụng</a>
+    </header>
+
+    <section class="employer-section employer-company-section" aria-labelledby="employer-company-heading">
+      <div class="employer-section__heading">
+        <div>
+          <p class="section-kicker">Hồ sơ doanh nghiệp</p>
+          <h2 id="employer-company-heading">Thông tin công ty</h2>
+        </div>
+      </div>
+      <form class="employer-company-form" id="employer-company-form">
+        <div class="employer-company-grid">
+          <div class="form-group">
+            <label class="form-label" for="employer-company-name-input">Tên công ty</label>
+            <input class="form-control" id="employer-company-name-input" name="companyName" type="text" autocomplete="organization" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-company-industry-input">Ngành nghề</label>
+            <input class="form-control" id="employer-company-industry-input" name="industry" type="text" placeholder="Công nghệ thông tin">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-company-location-input">Địa chỉ</label>
+            <input class="form-control" id="employer-company-location-input" name="location" type="text" placeholder="Quận, thành phố">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-company-website-input">Website</label>
+            <input class="form-control" id="employer-company-website-input" name="website" type="url" placeholder="https://congty.vn">
+          </div>
+          <div class="form-group employer-company-grid__full">
+            <label class="form-label" for="employer-company-logo-input">URL logo công ty</label>
+            <input class="form-control" id="employer-company-logo-input" name="logoUrl" type="url" placeholder="https://congty.vn/logo.png">
+          </div>
+        </div>
+        <div class="employer-company-form__actions">
+          <button class="button button--outline" type="submit">Lưu thông tin công ty</button>
+          <span class="form-help">Logo dùng đường dẫn ảnh HTTPS; không tải tệp lên.</span>
+        </div>
+      </form>
+      <p class="form-help employer-company-help">Thông tin này sẽ hiển thị trên tin tuyển dụng và trang duyệt tin.</p>
+    </section>
+
+    <section class="employer-stats" aria-label="Thống kê tuyển dụng">
+      <article class="employer-stat">
+        <span class="employer-stat__label">Tin đã đăng</span>
+        <strong id="employer-job-count">0</strong>
+        <span class="text-muted">Tổng số vị trí của doanh nghiệp</span>
+      </article>
+      <article class="employer-stat">
+        <span class="employer-stat__label">Hồ sơ ứng tuyển</span>
+        <strong id="employer-applicant-count">0</strong>
+        <span class="text-muted">Ứng viên đã gửi hồ sơ</span>
+      </article>
+    </section>
+
+    <section class="employer-section" id="job-form-section" aria-labelledby="employer-form-heading">
+      <div class="employer-section__heading">
+        <div>
+          <p class="section-kicker">Cơ hội mới</p>
+          <h2 id="employer-form-heading">Đăng tin tuyển dụng</h2>
+        </div>
+      </div>
+      <form class="form employer-job-form" id="employer-job-form">
+        <input type="hidden" name="jobId" value="">
+        <div class="employer-form-grid">
+          <div class="form-group">
+            <label class="form-label" for="employer-job-title">Tên vị trí</label>
+            <input class="form-control" id="employer-job-title" name="title" type="text" placeholder="Ví dụ: Nhân viên kinh doanh" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-category">Ngành nghề</label>
+            <input class="form-control" id="employer-job-category" name="category" type="text" list="employer-category-options" placeholder="Chọn hoặc nhập ngành nghề" required>
+            <datalist id="employer-category-options"></datalist>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-location">Địa điểm</label>
+            <input class="form-control" id="employer-job-location" name="location" type="text" placeholder="Hà Nội" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-salary">Mức lương</label>
+            <input class="form-control" id="employer-job-salary" name="salary" type="text" placeholder="15 - 25 triệu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-type">Hình thức làm việc</label>
+            <select class="form-control" id="employer-job-type" name="type" required>
+              <option value="">Chọn hình thức</option>
+              <option value="Toàn thời gian">Toàn thời gian</option>
+              <option value="Bán thời gian">Bán thời gian</option>
+              <option value="Thực tập">Thực tập</option>
+              <option value="Từ xa">Từ xa</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-experience">Kinh nghiệm</label>
+            <input class="form-control" id="employer-job-experience" name="experience" type="text" placeholder="1 năm hoặc không yêu cầu" required>
+          </div>
+          <div class="form-group employer-form-grid__full">
+            <label class="form-label" for="employer-job-description">Mô tả công việc</label>
+            <textarea class="form-control" id="employer-job-description" name="description" rows="4" placeholder="Mô tả nhiệm vụ và trách nhiệm chính" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-requirements">Yêu cầu ứng viên</label>
+            <textarea class="form-control" id="employer-job-requirements" name="requirements" rows="4" placeholder="Mỗi yêu cầu viết trên một dòng"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employer-job-benefits">Quyền lợi</label>
+            <textarea class="form-control" id="employer-job-benefits" name="benefits" rows="4" placeholder="Mỗi quyền lợi viết trên một dòng"></textarea>
+          </div>
+        </div>
+        <div class="employer-form-actions">
+          <button class="button button--primary" id="save-employer-job" type="submit">Đăng tin</button>
+          <button class="button button--outline" id="cancel-employer-edit" type="button" hidden>Hủy chỉnh sửa</button>
+          <span class="form-help">Tin mới sẽ ở trạng thái Chờ duyệt.</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="employer-section" aria-labelledby="employer-jobs-heading">
+      <div class="employer-section__heading">
+        <div>
+          <p class="section-kicker">Quản lý tuyển dụng</p>
+          <h2 id="employer-jobs-heading">Tin tuyển dụng đã đăng</h2>
+        </div>
+      </div>
+      <div class="employer-table-wrap">
+        <table class="employer-table">
+          <thead>
+            <tr>
+              <th scope="col">Vị trí</th>
+              <th scope="col">Ngày đăng</th>
+              <th scope="col">Trạng thái</th>
+              <th scope="col">Hồ sơ</th>
+              <th scope="col"><span class="sr-only">Thao tác</span></th>
+            </tr>
+          </thead>
+          <tbody id="employer-job-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="employer-section employer-applicants-section" id="employer-applicants-section" aria-labelledby="employer-applicants-heading" hidden>
+      <div class="employer-section__heading">
+        <div>
+          <p class="section-kicker">Hồ sơ nhận được</p>
+          <h2 id="employer-applicants-heading">Ứng viên</h2>
+        </div>
+        <button class="button button--outline" id="close-employer-applicants" type="button">Đóng danh sách</button>
+      </div>
+      <div class="employer-applicant-list" id="employer-applicant-list"></div>
+    </section>
+
+    <dialog class="resume-viewer" id="resume-viewer" aria-labelledby="resume-viewer-title">
+      <header class="resume-viewer__header">
+        <div>
+          <p class="section-kicker">Hồ sơ ứng viên</p>
+          <h2 id="resume-viewer-title">CV</h2>
+        </div>
+        <button class="button button--outline" id="close-resume-viewer" type="button">Đóng</button>
+      </header>
+      <p class="resume-viewer__message" id="resume-viewer-message" role="status" aria-live="polite"></p>
+      <iframe class="resume-viewer__pdf" id="resume-pdf-preview" title="Bản xem trước CV PDF" hidden></iframe>
+      <article class="resume-viewer__docx" id="resume-docx-preview" hidden></article>
+      <footer class="resume-viewer__footer">
+        <a class="button button--primary" id="download-resume" href="#" download hidden>Tải CV xuống</a>
+      </footer>
+    </dialog>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
