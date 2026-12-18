@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>Hồ sơ cá nhân | JobHub</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container profile-page" id="profile-app" data-required-role="candidate">
+    <header class="page-heading">
+      <p class="section-kicker">Không gian ứng viên</p>
+      <h1>Hồ sơ của tôi</h1>
+      <p class="text-muted" id="profile-welcome"></p>
+    </header>
+    <div class="profile-tabs" role="tablist" aria-label="Thông tin hồ sơ">
+      <button class="profile-tab is-active" id="applications-tab" type="button" role="tab" aria-selected="true" aria-controls="applications-panel">Việc đã ứng tuyển <span id="applications-count">0</span></button>
+      <button class="profile-tab" id="saved-jobs-tab" type="button" role="tab" aria-selected="false" aria-controls="saved-jobs-panel">Việc đã lưu <span id="saved-jobs-count">0</span></button>
+    </div>
+    <section class="profile-panel" id="applications-panel" role="tabpanel" aria-labelledby="applications-tab">
+      <div class="profile-panel__heading"><h2>Việc đã ứng tuyển</h2><p class="text-muted">Theo dõi tiến độ hồ sơ của bạn.</p></div>
+      <div class="application-list" id="profile-applications"></div>
+    </section>
+    <section class="profile-panel" id="saved-jobs-panel" role="tabpanel" aria-labelledby="saved-jobs-tab" hidden>
+      <div class="profile-panel__heading"><h2>Việc đã lưu</h2><p class="text-muted">Các vị trí bạn muốn xem lại.</p></div>
+      <div class="saved-job-list" id="profile-saved-jobs"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
